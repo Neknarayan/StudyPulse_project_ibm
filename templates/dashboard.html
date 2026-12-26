@@ -8,6 +8,14 @@
 
 <div class="note">Prototype running on a synthetic dataset – not real student records.</div>
 
+<!-- Search bar -->
+<form method="get" action="/" style="margin-bottom:16px;display:flex;gap:10px;align-items:center">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search student ID…"
+         style="padding:8px 12px;border:1px solid #d1d5db;border-radius:7px;font-size:13.5px;width:220px">
+  <button type="submit" class="btn-predict" style="margin-top:0;padding:8px 18px">Search</button>
+  {% if q %}<a href="/" style="font-size:13px;color:var(--mute)">Clear</a>{% endif %}
+</form>
+
 <!-- KPI row -->
 <div class="grid g4" style="margin-bottom:16px">
   <div class="card kpi">
@@ -47,10 +55,18 @@
 
   <div class="card">
     <h3>How it works</h3>
-    <p style="font-size:13.5px;color:#374151;line-height:1.65">
-      Each student's recent study behaviour is scored by a logistic-regression model.
-      Students above 60% predicted risk are flagged <strong>High</strong>, 35–60% <strong>Medium</strong>.
-      Open a student to see <strong>why</strong> they were flagged and what support is suggested.
+    <p style="font-size:13.5px;color:#374151;line-height:1.7">
+      Each student's recent study behaviour is scored by a
+      <strong>Logistic Regression</strong> model trained on 9 features:
+      attendance, previous grade, study hours, assignment completion,
+      absences, past failures, sleep, parental support, and internet access.
+    </p>
+    <p style="font-size:13.5px;color:#374151;line-height:1.7;margin-top:8px">
+      Students above <strong>60%</strong> predicted risk are flagged
+      <span class="pill High" style="font-size:11px">High</span>,
+      35–60% <span class="pill Medium" style="font-size:11px">Medium</span>.
+      Click <em>Details</em> on any student to see exactly why they were
+      flagged and what support is suggested.
     </p>
   </div>
 </div>
@@ -62,7 +78,7 @@
     <thead>
       <tr>
         <th>Student</th>
-        <th>Risk</th>
+        <th>Risk %</th>
         <th>Level</th>
         <th>Attendance</th>
         <th>Prev. grade</th>
@@ -73,13 +89,13 @@
     <tbody>
       {% for r in top %}
       <tr>
-        <td>{{ r.student_id }}</td>
+        <td><strong>{{ r.student_id }}</strong></td>
         <td>{{ (r.risk_p*100)|round(0)|int }}%</td>
         <td><span class="pill {{ r.risk_level }}">{{ r.risk_level }}</span></td>
         <td>{{ r.attendance_pct }}%</td>
         <td>{{ r.prev_grade }}</td>
         <td>{{ r.past_failures }}</td>
-        <td><a href="/student/{{ r.student_id }}">Details</a></td>
+        <td><a href="/student/{{ r.student_id }}">Details →</a></td>
       </tr>
       {% endfor %}
     </tbody>

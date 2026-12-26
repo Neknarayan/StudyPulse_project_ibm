@@ -1,10 +1,68 @@
-{% extends "base.html" %}{% block body %}
-<h2>Exploratory data analysis</h2><p class="sub">How features relate to the at-risk outcome.</p>
-<div class="grid g3">
-<div class="card"><img src="/static/eda_attendance.png"></div>
-<div class="card"><img src="/static/eda_scatter.png"></div>
-<div class="card"><img src="/static/eda_failures.png"></div></div>
-<div class="card" style="margin-top:16px"><h3>Feature summary</h3>
-<table><tr><th>Feature</th><th>Mean</th><th>Std</th><th>Min</th><th>Median</th><th>Max</th></tr>
-{% for r in summary %}<tr><td>{{ labels[r['index']] }}</td><td>{{ r['mean'] }}</td><td>{{ r['std'] }}</td><td>{{ r['min'] }}</td><td>{{ r['50%'] }}</td><td>{{ r['max'] }}</td></tr>{% endfor %}</table></div>
+{% extends "base.html" %}
+{% block body %}
+
+<div class="page-header">
+  <h2>Exploratory data analysis</h2>
+  <p>How features relate to the at-risk outcome.</p>
+</div>
+
+<!-- Charts row 1 -->
+<div class="grid g3" style="margin-bottom:16px">
+  <div class="card chart-card">
+    <img src="/static/eda_attendance.png" alt="Attendance distribution by outcome">
+  </div>
+  <div class="card chart-card">
+    <img src="/static/eda_scatter.png" alt="Study hours vs previous grade">
+  </div>
+  <div class="card chart-card">
+    <img src="/static/eda_failures.png" alt="At-risk rate by number of past failures">
+  </div>
+</div>
+
+<!-- Charts row 2 -->
+<div class="grid g2" style="margin-bottom:16px">
+  <div class="card chart-card">
+    <img src="/static/eda_assignment.png" alt="Assignment completion by outcome">
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;justify-content:center;padding:24px 28px">
+    <h3 style="margin-bottom:10px">Key observations</h3>
+    <ul style="font-size:13.5px;line-height:1.9;color:#374151;padding-left:18px;margin:0">
+      <li>At-risk students cluster below <strong>70% attendance</strong>.</li>
+      <li>Students with <strong>2+ past failures</strong> are at substantially higher risk.</li>
+      <li>Low <strong>assignment completion (&lt;55%)</strong> is a strong early warning signal.</li>
+      <li>Study hours and previous grade show moderate protective effects.</li>
+      <li>Internet access and parental support provide smaller but consistent benefit.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Feature summary table -->
+<div class="card">
+  <h3>Feature summary</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Mean</th>
+        <th>Std</th>
+        <th>Min</th>
+        <th>Median</th>
+        <th>Max</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in summary %}
+      <tr>
+        <td>{{ labels[r['index']] }}</td>
+        <td>{{ r['mean'] }}</td>
+        <td>{{ r['std'] }}</td>
+        <td>{{ r['min'] }}</td>
+        <td>{{ r['50%'] }}</td>
+        <td>{{ r['max'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
 {% endblock %}

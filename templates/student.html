@@ -6,10 +6,10 @@
     Student {{ s.student_id }}
     <span class="pill {{ s.risk_level }}" style="font-size:13px;vertical-align:middle;margin-left:8px">{{ s.risk_level }} risk</span>
   </h2>
-  <p>Predicted risk of failing: <strong>{{ (s.risk_p*100)|round(0)|int }}%</strong></p>
+  <p>Predicted probability of failing: <strong style="color:{% if s.risk_level=='High' %}var(--hi-bg){% elif s.risk_level=='Medium' %}#d97706{% else %}var(--lo){% endif %}">{{ (s.risk_p*100)|round(0)|int }}%</strong></p>
 </div>
 
-<div class="grid g2" style="margin-bottom:0">
+<div class="grid g2" style="margin-bottom:16px">
 
   <!-- Profile -->
   <div class="card">
@@ -19,7 +19,7 @@
         {% for f, l in labels.items() %}
         <tr>
           <td>{{ l }}</td>
-          <td>{{ s[f] }}</td>
+          <td><strong>{{ s[f] }}</strong></td>
         </tr>
         {% endfor %}
       </tbody>
@@ -38,13 +38,42 @@
       </div>
       {% endfor %}
     {% else %}
-      <p style="color:var(--mute);font-size:13.5px">No factor stands out as raising this student's risk.</p>
+      <p style="color:var(--mute);font-size:13.5px">
+        No single factor stands out strongly. This student may be borderline —
+        a brief check-in is still worthwhile.
+      </p>
     {% endif %}
-    <p style="font-size:12px;color:var(--mute);margin-top:14px;border-top:1px solid var(--border);padding-top:10px">
-      Suggestions are a starting point for a teacher or mentor, not a decision.
-    </p>
+    <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">
+      <p style="font-size:12px;color:var(--mute)">
+        Suggestions are a starting point for a teacher or mentor, not an automated decision.
+        Always use professional judgement before acting.
+      </p>
+    </div>
   </div>
 
+</div>
+
+<!-- Risk gauge bar -->
+<div class="card" style="margin-bottom:16px">
+  <h3>Risk score visualisation</h3>
+  <div style="display:flex;align-items:center;gap:14px">
+    <span style="font-size:13px;color:var(--mute);width:60px">0%</span>
+    <div style="flex:1;height:14px;border-radius:7px;background:#e9ecef;overflow:hidden">
+      <div style="height:100%;width:{{ (s.risk_p*100)|round(0)|int }}%;border-radius:7px;
+        background:{% if s.risk_level=='High' %}var(--hi-bg){% elif s.risk_level=='Medium' %}#f59e0b{% else %}var(--lo){% endif %};
+        transition:width .4s ease">
+      </div>
+    </div>
+    <span style="font-size:15px;font-weight:700;width:50px;text-align:right;
+      color:{% if s.risk_level=='High' %}var(--hi-bg){% elif s.risk_level=='Medium' %}#d97706{% else %}var(--lo){% endif %}">
+      {{ (s.risk_p*100)|round(0)|int }}%
+    </span>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11.5px;color:var(--mute)">
+    <span>Low risk (&lt;35%)</span>
+    <span>Medium (35–60%)</span>
+    <span>High risk (&gt;60%)</span>
+  </div>
 </div>
 
 <a class="back-link" href="/">&larr; Back to dashboard</a>

@@ -245,6 +245,21 @@ a:hover { text-decoration: underline; }
 /* ── Back link ─────────────────────────────────────────────── */
 .back-link { display: inline-block; margin-top: 20px; font-size: 13.5px; color: var(--link); }
 
+/* ── Pagination buttons ────────────────────────────────────── */
+.page-btn {
+  display: inline-block;
+  padding: 5px 13px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--link);
+  background: #fff;
+  text-decoration: none;
+  transition: background .15s;
+}
+.page-btn:hover  { background: #f0f4ff; text-decoration: none; }
+.page-btn.disabled { color: var(--mute); pointer-events: none; background: #f9fafb; }
+
 /* ── Responsive ────────────────────────────────────────────── */
 @media (max-width: 900px) {
   .g4 { grid-template-columns: repeat(2, 1fr); }

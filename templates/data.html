@@ -24,7 +24,28 @@
       </tbody>
     </table>
   </div>
-  <p class="table-footer">Showing first 15 of {{ n }} rows.</p>
+
+  <!-- Pagination -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+    <p class="table-footer" style="margin:0">
+      Showing rows {{ (page_num-1)*20+1 }}–{{ [page_num*20, n]|min }} of {{ n }}
+    </p>
+    <div style="display:flex;gap:8px;align-items:center">
+      {% if page_num > 1 %}
+        <a href="/data?page={{ page_num - 1 }}" class="page-btn">&laquo; Prev</a>
+      {% else %}
+        <span class="page-btn disabled">&laquo; Prev</span>
+      {% endif %}
+
+      <span style="font-size:13px;color:var(--mute)">Page {{ page_num }} / {{ num_pages }}</span>
+
+      {% if page_num < num_pages %}
+        <a href="/data?page={{ page_num + 1 }}" class="page-btn">Next &raquo;</a>
+      {% else %}
+        <span class="page-btn disabled">Next &raquo;</span>
+      {% endif %}
+    </div>
+  </div>
 </div>
 
 {% endblock %}
